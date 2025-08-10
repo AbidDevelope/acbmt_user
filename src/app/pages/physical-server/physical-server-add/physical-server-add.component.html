@@ -1,0 +1,33 @@
+<div class="row gap-20 masonry pos-r">
+    <div class="masonry-item col-md-3"></div>
+    <div class="masonry-item col-md-6">
+        <div class="bgc-white p-20 bd">
+            <h5 class="c-grey-900">Physical Server</h5>
+            <div class="mT-30">
+                <form #dropdownForm="ngForm" (ngSubmit)="onSubmit(dropdownForm)">
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="inputCore4">Ram ID</label>
+                            <input type="text" class="form-control" id="inputCore4">
+                        </div>
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="inputFamily4">Hard disk ID</label>
+                            <input type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="inputModel2">Processor ID</label>
+                        <ng-multiselect-dropdown [placeholder]="'select processor'" [(ngModel)]="selectedItems" [settings]="dropdownSettings" [data]="processorDropdownList" name="ProcessorId">
+
+                        </ng-multiselect-dropdown>
+                    </div>
+                    <div class="peer">
+                        <a routerLink="/admin/physical-server" class="btn btn-danger btn-color">Cancel</a>
+                        <button type="submit" class="btn cur-p btn-primary btn-color ms-3">Add</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

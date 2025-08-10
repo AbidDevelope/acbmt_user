@@ -1,0 +1,44 @@
+<div class="row gap-20 masonry pos-r">
+    <div class="masonry-item col-md-3"></div>
+    <div class="masonry-item col-md-6">
+        <div class="bgc-white p-20 bd">
+            <h5 class="c-grey-900">{{ editMode ? 'Edit Operating System' : 'Add Operating System' }}</h5>
+            <div class="mT-30">
+                <form #operatingSystemForm="ngForm" (ngSubmit)="addOperatingSystem(operatingSystemForm)">
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="name" required [(ngModel)]="operatingSystemObj.name" #name="ngModel">
+                            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-danger">
+                                <div *ngIf="name.errors">Name is Required</div>
+                            </div>
+                        </div>
+                        <div class=" mb-3 col-md-6 ">
+                            <label for="typeId" class="form-label">Type<span class="text-danger">*</span></label>
+                            <select name="typeId" class="form-control" required [(ngModel)]="operatingSystemObj.typeId" #typeId="ngModel">
+                                <option value="" disabled>Select Type</option>
+                                <option *ngFor="let operatingSystemType of operatingSystemTypes" [value]="operatingSystemType.id">{{ operatingSystemType.name }}</option>
+                            </select>
+                            <div *ngIf="typeId.invalid && (typeId.dirty || typeId.touched)" class="text-danger">
+                                <div *ngIf="typeId.errors">Type is required.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3 ">
+                        <label class="form-label " for="inputModel2 ">Version<span class="text-danger">*</span> </label>
+                        <input (input)="validateInteger($event, version)" type="text " class="form-control " name="version " required [(ngModel)]="operatingSystemObj.version " #version="ngModel">
+                        <div *ngIf="version.invalid && (version.dirty || version.touched) " class="text-danger ">
+                            <div *ngIf="version.errors?.[ 'required'] ">Version is required.</div>
+                            <div *ngIf="version.errors?.[ 'integer'] ">Version must be a valid integer.</div>
+                        </div>
+                    </div>
+
+                    <div class=" peer ">
+                        <a routerLink="/admin/operating-system" class="btn btn-danger btn-color">Cancel</a>
+                        <button type="submit " class="btn cur-p btn-primary btn-color ms-3 " [disabled]="operatingSystemForm.invalid ">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

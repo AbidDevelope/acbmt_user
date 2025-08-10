@@ -1,0 +1,47 @@
+<div class="row gap-20 masonry pos-r">
+    <div class="masonry-item col-md-3"></div>
+    <div class="masonry-item col-md-7">
+        <div class="bgc-white p-20 bd">
+            <h5 class="c-grey-900">Add Domain Registrar</h5>
+            <div class="mT-30">
+                <form #domainRegistrarForm="ngForm" (ngSubmit)="addDomainRegistrar(domainRegistrarForm)">
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="">Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="" name="name" [(ngModel)]="domainRegistrarObj.name" required #name="ngModel">
+                            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-danger">
+                                <div *ngIf="name.errors?.['required']">Name is Required</div>
+                            </div>
+                        </div>
+                        <div class=" mb-3 col-md-6 ">
+                            <label class="form-label " for="inputFamily4 ">Api Base Url<span class="text-danger ">*</span></label>
+                            <input type="text " class="form-control" name="apiBaseUrl" [(ngModel)]="domainRegistrarObj.apiBaseUrl" required #apiBaseUrl="ngModel">
+                            <div *ngIf="apiBaseUrl.invalid && (apiBaseUrl.dirty || apiBaseUrl.touched)" class="text-danger">
+                                <div *ngIf="apiBaseUrl.errors?.['required']">Api Base Url is Required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label " for="inputModel2 ">Api Key<span class="text-danger ">*</span></label>
+                        <input type="text " class="form-control" name="apiKey " required [(ngModel)]="domainRegistrarObj.apiKey" #apiKey="ngModel">
+                        <div *ngIf="apiKey.invalid && (apiKey.dirty || apiKey.touched) " class="text-danger">
+                            <div *ngIf="apiKey.errors?.[ 'required'] ">Api Key is Required</div>
+                        </div>
+                    </div>
+                    <div class=" mb-3 ">
+                        <label class="form-label" for="inputModel2 ">Commission Percent<span class="text-danger ">*</span></label>
+                        <input type="text" (input)="validateDecimal($event, commissionPercent)" class="form-control" name="commissionPercent" [(ngModel)]="domainRegistrarObj.commissionPercent" required #commissionPercent="ngModel">
+                        <div *ngIf="commissionPercent.invalid && (commissionPercent.dirty || commissionPercent.touched)" class="text-danger">
+                            <div *ngIf="commissionPercent.errors?.['required']">Commission Percent is Required</div>
+                            <div *ngIf="commissionPercent.errors?.['decimal']">Commission Percent must be integer</div>
+                        </div>
+                    </div>
+                    <div class="peer ">
+                        <a routerLink="/admin/domain-registrar" class="btn btn-danger btn-color ">Cancel</a>
+                        <button type="submit" class="btn cur-p btn-primary btn-color ms-3 " [disabled]="domainRegistrarForm.invalid ">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

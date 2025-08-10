@@ -1,0 +1,78 @@
+<div class="container-fluid">
+    <h4 class="c-grey-900 mT-10 mB-30">Ram Type</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="bgc-white bd bdrs-3 p-20 mB-20">
+                <a routerLink="/admin/ram-type/add" class="btn btn-success float-end"> <i class="ti-plus"></i> Add</a>
+                <h4 class="c-grey-900 mB-20">Ram Type List</h4>
+                <table id="dataTable" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <th scope="col">Sr No</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngIf="ramTypes.length === 0">
+                            <td class="text-center" colspan="4">No Record Available</td>
+                        </tr>
+                        <tr *ngFor="let ramType of ramTypes, let i= index">
+                            <th scope="row">{{ i + 1}}</th>
+                            <td>{{ ramType.name }}</td>
+                            <td>{{ ramType.isActive }}</td>
+                            <td>
+                                <div class="peers mR-15">
+                                    <div class="peer">
+                                        <a class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5" data-toggle="tooltip" title="view" (click)="viewRamType(ramType.id)" data-bs-toggle="modal" data-bs-target="#ramTypeViewModal">
+                                            <i class="ti-eye"></i>
+                                        </a>
+                                    </div>
+                                    <div class="peer">
+                                        <a [routerLink]="['/admin/ram-type/edit', ramType.id]" class=" td-n c-deep-purple-500 cH-blue-500 fsz-md p-5 " data-toggle="tooltip " title="edit ">
+                                            <i class="ti-pencil "></i>
+                                        </a>
+                                    </div>
+                                    <div class="peer ">
+                                        <a (click)="deleteRamType(ramType.id)" class="td-n c-red-500 cH-blue-500 fsz-md p-5 " data-toggle="tooltip " title="delete ">
+                                            <i class="ti-trash "></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Modal -->
+                <div class="modal fade" id="ramTypeViewModal" tabindex="-1" aria-labelledby="ramTypeViewModalLabel" aria-hidden="true">
+                    <div class="modal-dialog ">
+                        <div class="modal-content ">
+                            <div class="modal-header ">
+                                <h5 class="modal-title " id="ramTypeViewModalLabel ">Ram Type Details</h5>
+                                <button type="button " class="btn-close " data-bs-dismiss="modal " aria-label="Close "></button>
+                            </div>
+                            <div class="modal-body ">
+                                <div class="row ">
+                                    <div class="col-md-6 ">
+                                        <p>
+                                            <b>Id : </b> {{ selectedRamType?.id }}<br>
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 ">
+                                        <p>
+                                            <b>Name : </b> {{ selectedRamType?.name }}<br>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

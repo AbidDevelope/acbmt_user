@@ -1,0 +1,26 @@
+<div class="row gap-20 masonry pos-r">
+    <div class="masonry-item col-md-3"></div>
+    <div class="masonry-item col-md-6">
+        <div class="bgc-white p-20 bd">
+            <h5 class="c-grey-900">{{ editMode ? 'Edit Hard Disk Type' : 'Add Hard Disk Type'}}</h5>
+            <div class="mT-30">
+                <form #addHardDiskTypeForm="ngForm" (ngSubmit)="addHardDiskType(addHardDiskTypeForm)">
+                    <div class="row ">
+                        <div class="mb-3 col-md-12 ">
+                            <label class="form-label" for="inputname4 ">Name</label>
+                            <input type="text" class="form-control" name="name" required #name="ngModel" [(ngModel)]="hardDiskTypeObj.name">
+                            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-danger">
+                                <div *ngIf="name.errors?.['required']">Name is required.</div>
+                                <div *ngIf="name.errors?.['integer']">Name must be a valid integer.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class=" peer ">
+                        <a routerLink="/admin/harddisk-type" class="btn btn-danger btn-color">Cancel</a>
+                        <button type="submit " class="btn cur-p btn-primary btn-color ms-3 " [disabled]="addHardDiskTypeForm.invalid ">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+<div class="container-fluid">
+    <h4 class="c-grey-900 mT-10 mB-30">Operating System</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="bgc-white bd bdrs-3 p-20 mB-20">
+                <a routerLink="/admin/operating-system/add" class="btn btn-success float-end"> <i class="ti-plus"></i> Add</a>
+                <h4 class="c-grey-900 mB-20">Operating System List</h4>
+                <table id="dataTable" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Version</th>
+                            <th scope="col">Type ID</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngIf="operatingSystems.length === 0">
+                            <td class="text-center" colspan="6">No Record Available</td>
+                        </tr>
+                        <tr *ngFor="let operatingSystem of operatingSystems, let i=index">
+                            <th scope=" row ">{{ i + 1 }}</th>
+                            <td>{{ operatingSystem.name }}</td>
+                            <td>{{ operatingSystem.version }}</td>
+                            <td>{{ operatingSystem.typeId }}</td>
+                            <td>{{ operatingSystem.isActive }}</td>
+                            <td>
+                                <div class="peers mR-15 ">
+                                    <div class="peer ">
+                                        <a (click)="viewOperatingSystem(operatingSystem.id)" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5 " data-toggle="tooltip" title="view" data-bs-toggle="modal" data-bs-target="#operatingSystemViewModal">
+                                            <i class="ti-eye "></i>
+                                        </a>
+                                    </div>
+                                    <div class="peer ">
+                                        <a [routerLink]="['/admin/operating-system/edit/', operatingSystem.id]" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5 " data-toggle="tooltip" title="edit">
+                                            <i class="ti-pencil "></i>
+                                        </a>
+                                    </div>
+                                    <div class="peer ">
+                                        <a (click)="deleteOperatingSystem(operatingSystem.id)" class="td-n c-red-500 cH-blue-500 fsz-md p-5 " data-toggle="tooltip" title="delete">
+                                            <i class="ti-trash "></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Modal -->
+                <div class="modal fade" id="operatingSystemViewModal" tabindex="-1" aria-labelledby="operatingSystemModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="operatingSystemModalLabel">Operating System Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p>
+                                            <b>Id : </b>{{ selectedOperatingSystem?.id }} <br>
+                                            <b>Version : </b>{{ selectedOperatingSystem?.version}} <br>
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p>
+                                            <b>Name : </b> {{ selectedOperatingSystem?.name }} <br>
+                                            <b>Type ID : </b> {{ selectedOperatingSystem?.typeId}} <br>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
